@@ -1,0 +1,68 @@
+{
+  "id": "soundbar_2014_spp",
+  "display_name": "2014 soundbar (community-maintained SPP profile)",
+  "notes": "Fact-based compatibility data for a 2014 television soundbar. Command overrides are community protocol clues and must be calibrated against a real device before claiming verified support.",
+  "match": {
+    "name_prefixes": ["MiBar", "Xiaomi SoundBar", "Mi SoundBar", "SoundBar"],
+    "service_uuids": ["00001101-0000-1000-8000-00805F9B34FB"]
+  },
+  "capabilities": {
+    "volume": true,
+    "eq": true,
+    "user_eq": true,
+    "bass_boost": true,
+    "enhancement_3d": true,
+    "source": true,
+    "subwoofer": true,
+    "safety_mode": true,
+    "diagnostics": true
+  },
+  "volume": {
+    "min": 1,
+    "max": 31,
+    "step": 1
+  },
+  "commands": {
+    "api_version_get": 0,
+    "module_id_get": 1,
+    "application_version_get": 2,
+    "device_name_get": 16,
+    "eq_get": 18,
+    "eq_set": 17,
+    "eq_switch": 27,
+    "user_eq_get": 538,
+    "user_eq_set": 539,
+    "bass_boost_get": 24,
+    "bass_boost_set": 23,
+    "enhancement_3d_get": 26,
+    "enhancement_3d_set": 25,
+    "rssi_get": 28,
+    "battery_get": 29,
+    "volume_change": 12,
+    "volume_get": 33281,
+    "volume_set": 33282,
+    "source_get": 2070,
+    "source_set": 2080,
+    "subwoofer_get": 2071,
+    "subwoofer_set": 2072,
+    "safety_get": 2096,
+    "safety_set": 2097,
+    "trace_get": 2070
+  },
+  "eq_styles": {
+    "flat": 0,
+    "pop": 1,
+    "rock": 2,
+    "jazz": 3,
+    "classical": 4,
+    "bass": 5,
+    "custom": 6
+  },
+  "sources": {
+    "bluetooth": 0,
+    "aux": 1,
+    "optical": 2,
+    "coaxial": 3,
+    "tv": 4
+  }
+}

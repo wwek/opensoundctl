@@ -1,0 +1,117 @@
+/* OpenSoundCtl - open source Bluetooth audio peripheral control.
+ * Copyright (C) 2026 OpenSoundCtl contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+#include "opensoundctl/session.hpp"
+
+#include <chrono>
+#include <vector>
+
+#include "opensoundctl/gaia_client.hpp"
+#include "opensoundctl/registry.hpp"
+#include "test_support.hpp"
+
+using namespace opensoundctl;
+using namespace opensoundctl::test;
+
+namespace {
+
+DeviceProfile load_profile() {
+    ProfileRegistry registry;
+    if (!registry.load_directory(default_profile_directory()).ok()) {
+        throw std::runtime_error("cannot load profiles");
+    }
+    const DeviceProfile* profile = registry.find("soundbar_2014_spp");
+    if (profile == nullptr) {
+        throw std::runtime_error("test profile missing");
+    }
+    return *profile;
+}
+
+int body() {
+    MockTransport transport;
+    Session session(transport, load_profile());
+    OSCTL_CHECK(session.state() == SessionState::Disconnected);
+    std::uint8_t value = 0;
+    OSCTL_CHECK(session.volume().get(value).code == StatusCode::NotConnected);
+
+    OSCTL_CHECK(session.connect().ok());
+    OSCTL_CHECK(session.state() == SessionState::Ready);
+
+    transport.push_frame(make_response(0, 0x8201, {20}));
+    OSCTL_CHECK(session.volume().get(value).ok());
+    OSCTL_CHECK(value == 20);
+
+    transport.push_frame(make_response(1, 0x000C, {1}));
+    OSCTL_CHECK(session.volume().step(1).ok());
+    OSCTL_CHECK(transport.written.size() == 2);
+    OSCTL_CHECK(transport.written[1][OFFS_COMMAND_ID_H] == 0x00);
+    OSCTL_CHECK(transport.written[1][OFFS_COMMAND_ID_L] == 0x0C);
+    OSCTL_CHECK(transport.written[1][GAIA_PACKET_HEADER_SIZE] == 1);
+
+    transport.push_frame(make_response(2, 0x0012, {1}));
+    EqStyle style = EqStyle::Flat;
+    OSCTL_CHECK(session.eq().get(style).ok());
+    OSCTL_CHECK(style == EqStyle::Pop);
+
+    transport.push_frame(make_response(3, 0x0816, {1, 1, 1, 0}));
+    transport.push_frame(make_response(4, 0x8201, {18}));
+    transport.push_frame(make_response(5, 0x0830, {1}));
+    DeviceStatus status;
+    std::string notes;
+    OSCTL_CHECK(session.status(status, notes).ok());
+    OSCTL_CHECK(status.volume.has_value() && *status.volume == 18);
+    OSCTL_CHECK(status.subwoofer_connected.has_value() && *status.subwoofer_connected);
+    OSCTL_CHECK(status.safety_mode.has_value() && *status.safety_mode);
+    OSCTL_CHECK(status.source.has_value() && *status.source == "bluetooth");
+
+    transport.push_frame(make_response(6, 0x0000, {0x01, 0x02}));
+    transport.push_frame(make_response(7, 0x0001, {0x02, 0x03}));
+    transport.push_frame(make_response(8, 0x0002, {0x41, 0x42, 0x00}));
+    transport.push_frame(make_response(9, 0x001C, {0xE4}));
+    transport.push_frame(make_response(10, 0x001D, {75}));
+    DiagnosticInfo info;
+    OSCTL_CHECK(session.info(info, notes).ok());
+    OSCTL_CHECK(info.api_version.has_value() && *info.api_version == 0x0102);
+    OSCTL_CHECK(info.application_version.has_value() && *info.application_version == "AB");
+    OSCTL_CHECK(info.rssi.has_value() && *info.rssi == -28);
+    OSCTL_CHECK(info.battery.has_value() && *info.battery == 75);
+
+    session.close();
+    OSCTL_CHECK(session.state() == SessionState::Disconnected);
+    OSCTL_CHECK(session.volume().get(value).code == StatusCode::NotConnected);
+
+    MockTransport direct;
+    OSCTL_CHECK(direct.open() == TransportStatus::Ok);
+    GaiaClient client(direct);
+    Frame response;
+    const auto start = std::chrono::steady_clock::now();
+    const Result timed_out = client.request(0x0010, {}, response,
+                                            std::chrono::milliseconds{5}, 2);
+    const auto elapsed = std::chrono::steady_clock::now() - start;
+    OSCTL_CHECK(timed_out.code == StatusCode::Timeout);
+    OSCTL_CHECK(direct.written.size() == 2);
+    OSCTL_CHECK(elapsed < std::chrono::milliseconds{1000});
+
+    std::vector<Frame> events;
+    client.set_event_handler([&events](const Frame& frame) { events.push_back(frame); });
+    direct.push_frame(make_response(2, 0x0800, {0x09}));
+    direct.push_frame(make_response(1, 0x0010, {0x01}));
+    OSCTL_CHECK(client.request(0x0010, {}, response).ok());
+    OSCTL_CHECK(events.size() == 1);
+    OSCTL_CHECK(events.front().command == 0x0800);
+
+    Bytes corrupt = make_response_bytes(2, 0x0010, {0x02});
+    corrupt[corrupt.size() - 1] ^= 0xFFU;
+    direct.push_rx(corrupt);
+    direct.push_frame(make_response(2, 0x0010, {0x03}));
+    OSCTL_CHECK(client.request(0x0010, {}, response).ok());
+    OSCTL_CHECK(response.payload == Bytes{0x03});
+
+    std::cout << "test_session_mock: state machine, capabilities, timeout, events OK\n";
+    return 0;
+}
+
+} // namespace
+
+int main() { return run(body); }
