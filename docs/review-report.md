@@ -112,3 +112,50 @@ GET_USER_EQ_CONTROL_GROUP= 0x0016
 - **P0-1**：修复 `GaiaClient::request` 对 `UnexpectedTrailingBytes` 的处理，使用 `parse_frame` 返回的 `consumed` 消费合法帧前缀；仅在真正的非法帧上做逐字节重同步；补充“单次 read 含两帧”“合法帧+尾随字节”的 MockTransport 测试。
 
 P1 项（命令 ID 溯源、默认重试语义）建议在同一次修复中一并处理。审查者未修改任何 P0 相关文件。
+
+---
+
+## v1.1 复审结论
+
+- 复审对象：commit `e78e019`（fix(reviewer-findings)），复审日期：2026-12-21。
+- 复审方式：只读复审。验证全部在干净副本 `/tmp/opencode/v11-recheck`（`git archive e78e019` 展开，**无任何 build/.cxx/.gradle 缓存与 local.properties**）中执行；另用 `/tmp/opencode/verify_v11.cpp`、`verify_defer.cpp` 直接编译副本 core 源码做独立复现。本仓库除本节追加外未改动（`git status --short` 为空）。
+- 结论：**LGTM（可发布）**。P0 剩余 = 0，P1 剩余 = 0。P2 已知项 4 个（见 `docs/compatibility.md`）+ 复审新增非阻塞观察 1 项（见下）。
+
+### 1　P0-1 复核：已修复
+
+- **`parse_frame` consumed 契约**（`core/src/gaia_frame.cpp:60-105`）：`consumed` 在入口清 0，仅在完整帧通过版本/长度/校验全部检查后写入 `total`（`:96-98`）；`Ok` 与 `UnexpectedTrailingBytes` 均代表"已成功解析一帧"，`Truncated`/`InvalidVersion`/`LengthMismatch`/`BadChecksum` 全部保持 0。P2-2 一并消除。
+- **读循环语义**（`core/src/gaia_client.cpp:33-118`）：`buffer_` 跨 read 持久，逐帧解析——每成功一帧只消费 `consumed` 字节、余量留缓冲继续（`:73-74`）；`Truncated` 等待下一次 read（`:54-56`）；仅 `BadChecksum`/`InvalidVersion`/`LengthMismatch`（及 `PayloadTooLarge`）逐字节重同步，且重同步时清空未完成分段（`:57-68`）。逐字节重同步合理：while 循环每次迭代要么消费 ≥1 字节要么 break，重同步单调前进，不会死循环；`Truncated` 声明长度 ≤254 上限保证缓冲有界（每帧至多 263 字节必然补齐或报错），不会丢后续合法帧（用例 D/E 实测确认）。
+- **4 个新增 MockTransport 测试均为真回归测试**（对照 c2b7dfa 旧实现逐一推演 + 实测）：①两帧粘连"事件+匹配响应"（`test_session_mock.cpp:111-121`）——旧代码对首帧返回 `UnexpectedTrailingBytes` 走逐字节销毁，事件丢失（审查实测 ok=1/events=0），旧代码必失败、新代码通过；②"合法帧+1 字节尾随"（`:123-130`）——旧代码 ok=0 整帧丢失，新代码通过；③分段响应粘连重组（`:132-145`）——旧代码无重组会把首个 FLAG_MORE 分段当完整响应（payload 只有 {0xAA,0xBB}），断言 {0xAA,0xBB,0xCC} 在旧代码必失败；④默认参数"首超次成"（`:147-162`）——旧默认 retries=1 只写 1 次且超时，断言 written==2 且成功在旧代码必失败。
+- **独立复现**（verify_v11，8 场景全部通过）：`[响应][事件]`、`[事件][响应]`、`[合法帧+杂讯]`、`[坏校验帧][合法响应]`、跨两次 read 的半帧、FLAG_MORE 两帧粘连、默认 attempts 首超次成、`attempts=1` 恰好一次发送即超时。
+- **复审新增观察（非阻塞）**：`[匹配响应][事件帧]` 粘连时，响应匹配成功即返回，尾随事件帧留缓冲、延迟到**下一次 `request()`** 才派发（verify_defer 实测：request1 返回时 events=0，request2 时 events=1 且序保持）。字节不丢失、FIFO 保序，与"仅 request() 期间读/解析"的同步架构一致（旧架构下无请求时的非请求字节本来就无人读取），不构成数据丢失缺陷；建议真机化阶段考虑"匹配成功后先冲刷缓冲中剩余完整帧再返回"或在文档写明该时序。
+
+### 2　P1-1 复核：已修复
+
+- `SET/GET_USER_EQ_CONTROL(_GROUP)`（0x0013–0x0016）、`VENDOR_SPECIFIC`（0xFF01）、`GAIA_COMMAND_INVALID`（0xFFFF）已删除，全仓库无残留引用（仅文档事实性说明）。
+- 与 `/home/wwek/orca/material/mibar_strings.txt` 对照核实：`COMMAND_SET/GET_EQ_CONTROL` 之后紧邻的是 bass boost / 3D enhancement / switch EQ（:761-765），用户 EQ 三个符号（:768-770）中 `COMMAND_GET_USER_EQ_CONTROL_GROUP` 仅有名无数值；`gaia_commands.hpp:53-54` 的删除注释与事实一致。
+- 用户 EQ 数据路径为 profile `user_eq_get/set = 538/539`（0x21A/0x21B，`profiles/xiaomi_soundbar_2014.json:33-34`），与 `UserEQ0x21A` 类名一致，无冲突。
+- 全部 23 个常量均带来源类别注释（CSR 公开规范 / 参考 jar 字符串名 / 待真机验证数值），并与 profile 覆写值对照。唯一保留意见：`VENDOR_CSR = 0xFF00` 标注 `[CSR 公开规范]`，其数值离线无法独立核实；但该常量仅用于 `test_commands.cpp` 断言、不进运行时数据路径，且注释本身如实写明"jar 字符串只有常量名无数值"——维持非阻塞。
+
+### 3　P1-2 复核：已修复
+
+- 第 5 参数改名 `attempts`，语义 = 总发送次数（下限 1，`:26`），默认 2（`gaia_client.hpp:40-43`）；头文件注释与 `docs/protocol_notes.md:49` 表述一致。生产调用点全部使用默认值，即运行时实际为"首次 + 1 次超时重试"。
+- 新测试为真重试路径：read hook 首次返回 Timeout 直至第 2 次 write，默认参数（4 参调用）下断言 `written.size()==2` 且成功、payload 正确；独立复现另验证 `attempts=1` 恰好一次发送、超时返回 `StatusCode::Timeout`。
+
+### 4　P2 抽查（修的 3 项）：均确认
+
+- **P2-1**：`GaiaClient` 以成员 `assembler_` 接入运行时，FLAG_MORE 重组后才做命令/序号匹配；累计上限 `pending_bytes() + payload > 4096` 时丢弃并报 ProtocolError（`gaia_client.cpp:83-91`）；`reset_stream()` 同时清缓冲与分段状态，且在 `Session::connect()`/`close()` 均被调用（`session.cpp:68,80`）。
+- **P2-2**：`parse_frame` 错误路径不再写 `consumed`；`test_frame.cpp` 补充断言尾随字节场景 `consumed == 11` 且 frame 内容有效。
+- **P2-4**：`MainActivity.kt:46-49` 改用 `registerForActivityResult(ActivityResultContracts.RequestPermission())`，弃用覆写已删；本次干净重编译 Kotlin 0 警告（见下）。
+
+### 5　复跑验证（干净构建目录）
+
+`git archive e78e019` 展开至 `/tmp/opencode/v11-recheck`（零缓存），`JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64` 执行 `./scripts/ci.sh`，退出码 0，`ALL CI STEPS PASSED`：
+
+- CMake + 构建：`build: 0 errors, 0 warnings`，cmake/build 日志无任何 warning 行。
+- ctest：`100% tests passed, 0 tests failed out of 4`。
+- Android `./gradlew assembleDebug`（50 个 task 全量）：`BUILD SUCCESSFUL in 34s`，四个 ABI `buildCMakeDebug` 与 `:app:compileDebugKotlin` 均执行，日志中 `warning`/`w:`/`deprecated` 匹配数为 **0**。
+- `AUDIT PASSED`（47 个必需文件、GPL 头、商标措辞、遗留标记；`audit.sh:106` 对 `docs/review-report.md` 的排除仅限该报告引用标记字样作证据，范围合理）。
+
+### 6　最终结论
+
+**LGTM（可发布）**。P0 = 0，P1 = 0；P2 已知项 4 个已如实记入 `docs/compatibility.md`，另加复审新增非阻塞观察 1 项（事件帧延迟派发时序）。真机化/hardening 阶段按已知项表逐项处理即可。
