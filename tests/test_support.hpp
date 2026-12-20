@@ -7,6 +7,7 @@
 
 #include <chrono>
 #include <cstdio>
+#include <functional>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -38,6 +39,8 @@ inline int run(int (*body)()) {
 
 class MockTransport final : public ITransport {
 public:
+    using ReadHook = std::function<TransportStatus(Bytes&, std::chrono::milliseconds)>;
+
     TransportStatus open() override {
         opened_ = true;
         return TransportStatus::Ok;
@@ -53,7 +56,10 @@ public:
         return TransportStatus::Ok;
     }
 
-    TransportStatus read(Bytes& out, std::chrono::milliseconds) override {
+    TransportStatus read(Bytes& out, std::chrono::milliseconds timeout) override {
+        if (read_hook_) {
+            return read_hook_(out, timeout);
+        }
         if (!opened_) {
             return TransportStatus::Closed;
         }
@@ -81,6 +87,7 @@ public:
         }
     }
     void fail_next_write() { fail_write_ = true; }
+    void set_read_hook(ReadHook hook) { read_hook_ = std::move(hook); }
 
     std::vector<Bytes> incoming;
     std::vector<Bytes> written;
@@ -89,6 +96,7 @@ private:
     bool opened_{false};
     bool fail_write_{false};
     Notification notification_;
+    ReadHook read_hook_;
 };
 
 inline Frame make_response(const std::uint16_t sequence, const std::uint16_t command,

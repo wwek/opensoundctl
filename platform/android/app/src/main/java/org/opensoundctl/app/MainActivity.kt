@@ -8,6 +8,7 @@ import android.Manifest
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,12 +43,16 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
     private lateinit var repository: DeviceRepository
+    private val requestBluetoothConnect =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
+            repository.onPermissionResult()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         repository = DeviceRepository(applicationContext)
         if (Build.VERSION.SDK_INT >= 31 && !repository.permissionGranted()) {
-            requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), 42)
+            requestBluetoothConnect.launch(Manifest.permission.BLUETOOTH_CONNECT)
         } else {
             repository.onPermissionResult()
         }
@@ -59,17 +64,6 @@ class MainActivity : ComponentActivity() {
                     MainScreen(repository, Modifier.padding(padding))
                 }
             }
-        }
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 42) {
-            repository.onPermissionResult()
         }
     }
 

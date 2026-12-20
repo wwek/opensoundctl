@@ -103,6 +103,7 @@ for file in "${tracked[@]}"; do
     [ -f "$file" ] || continue
     case "$file" in
         scripts/audit.sh|./scripts/audit.sh) continue ;; # contains the scan patterns themselves
+        docs/review-report.md|./docs/review-report.md) continue ;; # quotes marker names as audit evidence
     esac
     if grep -nE "$MARKER_PATTERN" "$file" >/dev/null 2>&1; then
         printf '  marker in %s\n' "$file" >&2

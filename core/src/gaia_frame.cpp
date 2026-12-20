@@ -77,14 +77,8 @@ FrameError parse_frame(const Bytes& data, Frame& frame, std::size_t* consumed) {
     }
     const bool has_checksum = (flags & FLAG_CHECK) != 0;
     const std::size_t total = GAIA_PACKET_HEADER_SIZE + payload_length + (has_checksum ? 1U : 0U);
-    if (consumed != nullptr) {
-        *consumed = total;
-    }
     if (data.size() < total) {
         return FrameError::Truncated;
-    }
-    if (data.size() > total) {
-        return FrameError::UnexpectedTrailingBytes;
     }
     if (has_checksum && gaia_checksum(data.data(), total - 1) != data[total - 1]) {
         return FrameError::BadChecksum;
@@ -99,6 +93,14 @@ FrameError parse_frame(const Bytes& data, Frame& frame, std::size_t* consumed) {
         static_cast<std::uint16_t>(data[OFFS_COMMAND_ID_L]));
     frame.payload.assign(data.begin() + static_cast<std::ptrdiff_t>(GAIA_PACKET_HEADER_SIZE),
                          data.begin() + static_cast<std::ptrdiff_t>(GAIA_PACKET_HEADER_SIZE + payload_length));
+    if (consumed != nullptr) {
+        *consumed = total;
+    }
+    // A complete frame followed by more bytes is still a successfully parsed frame:
+    // the caller consumes `total` and parses the rest on the next iteration.
+    if (data.size() > total) {
+        return FrameError::UnexpectedTrailingBytes;
+    }
     return FrameError::Ok;
 }
 
@@ -127,19 +129,17 @@ std::vector<Bytes> segment_payload(const Bytes& payload, const std::size_t max_c
 
 std::optional<Bytes> PayloadAssembler::add(const Frame& frame) {
     chunks_.push_back(frame.payload);
+    bytes_ += frame.payload.size();
     if ((frame.flags & FLAG_MORE) != 0) {
         return std::nullopt;
     }
     Bytes combined;
-    std::size_t total = 0;
-    for (const Bytes& chunk : chunks_) {
-        total += chunk.size();
-    }
-    combined.reserve(total);
+    combined.reserve(bytes_);
     for (const Bytes& chunk : chunks_) {
         combined.insert(combined.end(), chunk.begin(), chunk.end());
     }
     chunks_.clear();
+    bytes_ = 0;
     return combined;
 }
 

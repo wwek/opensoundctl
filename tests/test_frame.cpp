@@ -50,11 +50,15 @@ int test_checksum_rejection() {
     OSCTL_CHECK(parse_frame(damaged, frame) == FrameError::BadChecksum);
     damaged.pop_back();
     OSCTL_CHECK(parse_frame(damaged, frame) == FrameError::Truncated);
+    damaged.push_back(0x6C); // restore the valid checksum
     damaged.push_back(0);
     damaged.push_back(0);
     std::size_t consumed = 0;
+    // A complete frame plus trailing bytes: frame is parsed, consumed is the frame length.
     OSCTL_CHECK(parse_frame(damaged, frame, &consumed) == FrameError::UnexpectedTrailingBytes);
     OSCTL_CHECK(consumed == 11);
+    OSCTL_CHECK(frame.payload == bytes({0x05, 0x01}));
+    OSCTL_CHECK(frame.sequence == 0x0102);
     return 0;
 }
 

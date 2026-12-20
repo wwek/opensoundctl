@@ -108,7 +108,60 @@ int body() {
     OSCTL_CHECK(client.request(0x0010, {}, response).ok());
     OSCTL_CHECK(response.payload == Bytes{0x03});
 
-    std::cout << "test_session_mock: state machine, capabilities, timeout, events OK\n";
+    // Regression: one read returning an event frame and the matching response
+    // back-to-back must deliver both, not resynchronise byte by byte.
+    events.clear();
+    Bytes joined = make_response_bytes(0, 0x0800, {0x0A});
+    const Bytes joined_response = make_response_bytes(0, 0x0010, {0x55});
+    joined.insert(joined.end(), joined_response.begin(), joined_response.end());
+    direct.push_rx(joined);
+    OSCTL_CHECK(client.request(0x0010, {}, response).ok());
+    OSCTL_CHECK(response.payload == Bytes{0x55});
+    OSCTL_CHECK(events.size() == 1);
+    OSCTL_CHECK(events.front().payload == Bytes{0x0A});
+
+    // A valid frame followed by one stray byte must still be accepted.
+    events.clear();
+    Bytes with_trailer = make_response_bytes(0, 0x0010, {0x77});
+    with_trailer.push_back(0xEE);
+    direct.push_rx(with_trailer);
+    OSCTL_CHECK(client.request(0x0010, {}, response).ok());
+    OSCTL_CHECK(response.payload == Bytes{0x77});
+    client.reset_stream(); // discard the stray byte before the next case
+
+    // Segmented response is reassembled at runtime before being matched.
+    Frame first_part = make_response(0, 0x0010, {0xAA, 0xBB});
+    first_part.flags = static_cast<Byte>(first_part.flags | FLAG_MORE);
+    const Frame last_part = make_response(0, 0x0010, {0xCC});
+    Bytes encoded_first;
+    Bytes encoded_last;
+    OSCTL_CHECK(build_frame(first_part, encoded_first) == FrameError::Ok);
+    OSCTL_CHECK(build_frame(last_part, encoded_last) == FrameError::Ok);
+    Bytes segmented;
+    segmented.insert(segmented.end(), encoded_first.begin(), encoded_first.end());
+    segmented.insert(segmented.end(), encoded_last.begin(), encoded_last.end());
+    direct.push_rx(segmented);
+    OSCTL_CHECK(client.request(0x0010, {}, response).ok());
+    OSCTL_CHECK(response.payload == Bytes({0xAA, 0xBB, 0xCC}));
+
+    // Default attempts=2 means first attempt times out, second succeeds.
+    MockTransport retry_transport;
+    OSCTL_CHECK(retry_transport.open() == TransportStatus::Ok);
+    GaiaClient retry_client(retry_transport);
+    retry_transport.set_read_hook([&retry_transport](Bytes& out, std::chrono::milliseconds) {
+        if (retry_transport.written.size() < 2) {
+            return TransportStatus::Timeout;
+        }
+        out = make_response_bytes(0, 0x0010, {0x42});
+        return TransportStatus::Ok;
+    });
+    Frame retry_response;
+    OSCTL_CHECK(retry_client.request(0x0010, {}, retry_response,
+                                     std::chrono::milliseconds{5}).ok());
+    OSCTL_CHECK(retry_transport.written.size() == 2);
+    OSCTL_CHECK(retry_response.payload == Bytes{0x42});
+
+    std::cout << "test_session_mock: state machine, capabilities, timeout, events, framing OK\n";
     return 0;
 }
 

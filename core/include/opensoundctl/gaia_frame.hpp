@@ -21,6 +21,8 @@ namespace opensoundctl {
 
 inline constexpr std::size_t GAIA_PACKET_HEADER_SIZE = 8;
 inline constexpr std::size_t GAIA_MAX_PACKET_PAYLOAD = 254;
+/** Upper bound for a reassembled multi-frame payload (guards against unbounded growth). */
+inline constexpr std::size_t GAIA_MAX_ASSEMBLED_PAYLOAD = 4096;
 
 /** Header byte offsets (see docs/protocol_notes.md). */
 inline constexpr std::size_t OFFS_VERSION = 0;
@@ -66,7 +68,11 @@ struct Frame {
 
 /** Serialize one GAIA packet. The checksum byte is appended when FLAG_CHECK is set. */
 [[nodiscard]] FrameError build_frame(const Frame& frame, Bytes& out);
-/** Parse one GAIA packet. `consumed`, when non-null, receives the packet byte count. */
+/** Parse one GAIA packet from the front of `data`.
+ * `consumed`, when non-null, is the valid frame length on `Ok` and
+ * `UnexpectedTrailingBytes` (the latter means a complete frame was parsed and
+ * the remaining bytes belong to later frames). It stays zero on error paths.
+ */
 [[nodiscard]] FrameError parse_frame(const Bytes& data, Frame& frame,
                                      std::size_t* consumed = nullptr);
 /** Convenience helper: a command frame with FLAG_CHECK set. */
@@ -79,13 +85,20 @@ struct Frame {
 /** Reassembles payload chunks carried by consecutive frames of one command. */
 class PayloadAssembler {
 public:
-    void reset() { chunks_.clear(); }
+    void reset() {
+        chunks_.clear();
+        bytes_ = 0;
+    }
     [[nodiscard]] std::size_t pending_chunks() const noexcept { return chunks_.size(); }
-    /** Add one frame's payload; returns the complete payload on the final flag. */
+    [[nodiscard]] std::size_t pending_bytes() const noexcept { return bytes_; }
+    /** Add one frame's payload; returns the complete payload on the final flag.
+     * Callers must enforce `GAIA_MAX_ASSEMBLED_PAYLOAD` before adding a chunk.
+     */
     [[nodiscard]] std::optional<Bytes> add(const Frame& frame);
 
 private:
     std::vector<Bytes> chunks_;
+    std::size_t bytes_{0};
 };
 
 } // namespace opensoundctl

@@ -16,16 +16,16 @@ using namespace opensoundctl::test;
 namespace {
 
 int body() {
-    const std::array<std::uint16_t, 26> ids = {
+    // Unsourced user-EQ IDs were removed from gaia_commands.hpp; user EQ uses
+    // profile overrides (0x21A/0x21B).
+    const std::array<std::uint16_t, 22> ids = {
         gaia::GET_API_VERSION, gaia::GET_MODULE_ID, gaia::GET_APPLICATION_VERSION,
         gaia::SET_RAW, gaia::GET_RAW, gaia::SET_LED, gaia::GET_LED, gaia::SET_TONE,
         gaia::GET_TONE, gaia::SET_DEFAULT_VOLUME, gaia::GET_DEFAULT_VOLUME,
         gaia::FACTORY_DEFAULT_RESET, gaia::CHANGE_VOLUME, gaia::DEVICE_RESET,
         gaia::POWER_OFF, gaia::SET_DEVICE_NAME, gaia::GET_DEVICE_NAME,
-        gaia::SET_EQ_CONTROL, gaia::GET_EQ_CONTROL, gaia::SET_USER_EQ_CONTROL,
-        gaia::GET_USER_EQ_CONTROL, gaia::SET_USER_EQ_CONTROL_GROUP,
-        gaia::GET_USER_EQ_CONTROL_GROUP, gaia::SET_BASS_BOOST, gaia::GET_BASS_BOOST,
-        gaia::SET_3D_ENHANCEMENT
+        gaia::SET_EQ_CONTROL, gaia::GET_EQ_CONTROL,
+        gaia::SET_BASS_BOOST, gaia::GET_BASS_BOOST, gaia::SET_3D_ENHANCEMENT
     };
     std::set<std::uint16_t> unique(ids.begin(), ids.end());
     OSCTL_CHECK(unique.size() == ids.size());

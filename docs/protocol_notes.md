@@ -34,16 +34,31 @@ Golden 样例（写入 `SET_EQ_CONTROL` 风格命令，payload `{0x05, 0x01}`，
 
 解析规则：
 
-- 头长固定 8，payload 超过 254 直接拒绝；声明长度与缓冲区不符时返回 `Truncated` 或 `UnexpectedTrailingBytes`。
-- 版本号不匹配直接拒绝；校验和不匹配返回 `BadChecksum`，调用方不应把该帧交给能力层。
-- 分段 payload 由 `segment_payload()` 切块，`PayloadAssembler` 依据 FLAG_MORE 重组；重组结果在最终帧返回。
+- 头长固定 8，payload 超过 254 直接拒绝；声明长度超过可用字节返回 `Truncated`，此时不填写 `consumed`。
+- 只有对完整帧校验通过后，`consumed` 才写入该帧的准确长度；`Ok` 表示恰好一帧，
+  `UnexpectedTrailingBytes` 表示**已成功解析一帧**且后面还有字节。两种情况下 `frame` 都含有效内容。
+- 版本号不匹配直接拒绝；校验和不匹配返回 `BadChecksum`（即使后面还有字节），调用方不应把该帧交给能力层。
+- `GaiaClient` 把每次 `read()` 返回的字节追加到流缓冲区，然后循环逐帧解析：每成功一帧就只消费
+  `consumed` 个字节，剩余字节留在缓冲区继续解析；`Truncated` 则等待下一次读取。
+  因此一次 read 中的“两帧粘连”“响应+事件”“合法帧+尾随字节”都不会丢帧。
+  只有 `BadChecksum` / `InvalidVersion` / `LengthMismatch` 才逐字节重同步；重同步会清空未完成的分段。
+- 分段 payload 由 `segment_payload()` 切块；运行时 `GaiaClient` 用 `PayloadAssembler` 依据 FLAG_MORE
+  重组，在最终帧交付合并后的 payload（上限 `GAIA_MAX_ASSEMBLED_PAYLOAD = 4096` 字节，超限丢弃并报错，
+  `reset_stream()` 会清空未完成分段）。`segment_payload()` 用于产生分段，接收侧重组已在客户端接入。
 - `GaiaClient` 收到非目标命令帧时调用事件回调；目标命令的响应还需序号匹配（或序号为 0）。
+- `attempts`（原 `retries`，已按审查改名）表示总发送次数（下限 1），默认 2 = 首次发送 + 1 次超时重试。
 
 ## 命令族
 
-`core/include/opensoundctl/gaia_commands.hpp` 列出标准 GAIA 命令 ID：API 版本、模块 ID、应用版本、
-RAW/LED/TONE、默认音量、恢复出厂、改音量、设备复位、关机、设备名、EQ/用户 EQ（含分组）、低音增强、
-3D 增强、EQ 切换、RSSI、电池等。DFU 系列命令存在但**本项目不实现**。
+`core/include/opensoundctl/gaia_commands.hpp` 列出 GAIA 命令 ID：API 版本、模块 ID、应用版本、
+RAW/LED/TONE、默认音量、恢复出厂、改音量、设备复位、关机、设备名、EQ、低音增强、3D 增强、
+EQ 切换、RSSI、电池等，并在每个常量处标注来源类别。参考 jar 字符串表只给出符号名、不给数值；
+本表数值与项目 profile 覆写一致，属于“待真机验证”，不能当作设备实测值或 CSR 公开规范引用。
+原先 0x0013–0x0016 的“用户 EQ”ID 无出处，且与该字符串顺序和项目 profile 冲突，已删除：
+用户 EQ 走 `profiles/*.json` 的 538/539（0x21A/0x21B），对应字符串表中的 `UserEQ0x21A` 类名；
+字符串表虽有 `GET_USER_EQ_CONTROL_GROUP` 符号但没有数值，因此不提供无出处的常量。
+无出处的 `VENDOR_SPECIFIC`/`GAIA_COMMAND_INVALID` 也已移除；`VENDOR_CSR` 仅按 CSR 公开 vendor id 保留。
+DFU 系列命令存在但**本项目不实现**。
 
 应用层私有能力通过 `profiles/*.json` 的 `commands` 覆写表映射到同一能力接口，例如：
 
