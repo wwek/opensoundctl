@@ -8,7 +8,7 @@
 
 | 设备/平台 | 传输 | Profile | 状态 | 备注 |
 | --- | --- | --- | --- | --- |
-| 2014 年电视配套回音壁（社区资料） | 经典蓝牙 SPP | `soundbar_2014_spp` | 待验证 | 名称前缀与命令覆写来自社区线索；需设备实测校准 |
+| 小米电视 2 / 小米电视 3 配套回音壁（小米 SoundBar，2014–2015；非 Mini/2 代后续型号） | 经典蓝牙 SPP | `soundbar_2014_spp` | 待验证 | 依据社区公开资料；名称前缀（MiBar / Xiaomi SoundBar / Mi SoundBar / SoundBar）与命令覆写需真机实测校准。本行为描述兼容性的事实性引用，非官方支持声明 |
 | 其他 SPP 音频外设 | 经典蓝牙 SPP | 无 | 待验证 | 需新增 Profile；仅有 SPP UUID 不会被自动匹配 |
 | Android（API 26+） | BluetoothSocket RFCOMM | 同上 | 待验证 | 需要 `BLUETOOTH_CONNECT` 运行时权限；无真机不跑仪器测试 |
 | Linux / macOS CLI | RFCOMM socket | 同上 | 部分验证 | 构建与无设备错误路径已自动化；真机连接待验证 |

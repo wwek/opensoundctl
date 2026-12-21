@@ -1,7 +1,7 @@
 {
   "id": "soundbar_2014_spp",
-  "display_name": "2014 soundbar (community-maintained SPP profile)",
-  "notes": "Fact-based compatibility data for a 2014 television soundbar. Command overrides are community protocol clues and must be calibrated against a real device before claiming verified support.",
+  "display_name": "Xiaomi TV 2/3 SoundBar (2014-2015, community-maintained SPP profile)",
+  "notes": "Compatibility profile for the Xiaomi TV 2/3 soundbar accessory (2014-2015, model family MDZ-xx-AA class, sold as 小米电视音响). Command overrides are community protocol clues and must be calibrated against a real device before claiming verified support.",
   "match": {
     "name_prefixes": ["MiBar", "Xiaomi SoundBar", "Mi SoundBar", "SoundBar"],
     "service_uuids": ["00001101-0000-1000-8000-00805F9B34FB"]

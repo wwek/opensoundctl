@@ -13,7 +13,7 @@
 </p>
 
 OpenSoundCtl is an open-source, cross-platform (C++20 core with zero platform API dependencies) settings and control utility for Bluetooth audio peripherals.
-The first target device is a 2014 television soundbar (see [docs/compatibility.md](docs/compatibility.md)); its protocol is implemented neutrally from community-published material.
+The first target device is the Xiaomi TV 2 / TV 3 soundbar (小米电视音响, 2014–2015; see [docs/compatibility.md](docs/compatibility.md)); its protocol is implemented neutrally from community-published material. Unaffiliated with the vendor; trademarks belong to their owners and are used only nominatively for compatibility description.
 The project is a right-to-repair community effort — **not a revenue project** — and uses no hardware vendor trademarks for promotion.
 
 - License: GPL-3.0-or-later (see [LICENSE](LICENSE))
@@ -198,7 +198,7 @@ OpenSoundCtl grows its support matrix via device Profiles. Currently built in:
 
 | Device | Transport | Status |
 | --- | --- | --- |
-| 2014 television soundbar (community material) | Bluetooth Classic SPP | Pending on-device calibration |
+| Xiaomi TV 2 / TV 3 soundbar (小米电视音响, 2014–2015) | Bluetooth Classic SPP | Pending on-device calibration |
 
 Adding a device = drop one JSON into `profiles/` (match rules + command overrides) and register it in `docs/compatibility.md`; no core changes needed. Issues and PRs to extend device support are welcome.
 
