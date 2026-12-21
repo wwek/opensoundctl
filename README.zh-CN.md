@@ -1,6 +1,6 @@
 # OpenSoundCtl 中文说明
 
-语言 / Languages：🇨🇳 简体中文主文档见 [README.md](README.md)（含徽章、CLI 速查表、最佳实践与贡献指南）；🇬🇧 English 摘要见 [README.md 的 English summary](README.md#english-summary)。本页是面向贡献者的中文深入说明。
+🌐 English: see [README.md](README.md). 本页为面向贡献者的中文深入说明。
 
 ## 为什么做
 
