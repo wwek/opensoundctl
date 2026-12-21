@@ -1,0 +1,95 @@
+/* OpenSoundCtl - open source Bluetooth audio peripheral control.
+ * Copyright (C) 2026 OpenSoundCtl contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+"app_name" = "OpenSoundCtl";
+"app_tagline" = "Soundbar bridge control";
+
+"action_settings" = "Settings";
+"action_back" = "Back";
+"action_connect" = "Connect bridge";
+"action_disconnect" = "Disconnect";
+"action_refresh_diagnostics" = "Refresh diagnostics";
+"action_dismiss" = "Dismiss";
+
+"status_connecting" = "Connecting…";
+"status_connected" = "Connected";
+"status_disconnected" = "Not connected";
+
+"connect_title" = "Connect your soundbar";
+"connect_subtitle" = "Control volume, equalizer and sound modes through a LAN bridge.";
+
+"bridge_section_title" = "Bridge";
+"bridge_host_label" = "Bridge IP address";
+"bridge_host_placeholder" = "192.168.1.50";
+"bridge_port_label" = "Port";
+"bridge_port_placeholder" = "8765";
+
+"bridge_help_title" = "Same network required";
+"bridge_help_body" = "The TCP↔SPP bridge must run on a phone or computer that is on the same local network as this iPhone, with a Classic Bluetooth SPP link to the soundbar.";
+
+"demo_preview_action" = "Preview connected UI (debug)";
+"demo_preview_desc" = "Debug builds only; uses sample data, no device connection.";
+"demo_device_name" = "Living Room SoundBar";
+"demo_profile_name" = "SoundBar 2014";
+
+"disclaimer" = "Unofficial community project. Not affiliated with device vendors. No firmware updates are provided.";
+
+"volume_title" = "Volume";
+"volume_ring_desc" = "Volume";
+
+"eq_title" = "Equalizer";
+"eq_subtitle" = "Choose a listening profile";
+"eq_preview_title" = "Response preview";
+"eq_flat" = "Flat";
+"eq_pop" = "Pop";
+"eq_rock" = "Rock";
+"eq_jazz" = "Jazz";
+"eq_classical" = "Classical";
+"eq_bass" = "Bass";
+"eq_custom" = "Custom";
+
+"section_enhancements" = "Sound enhancements";
+"subwoofer_title" = "Subwoofer";
+"subwoofer_connected" = "Connected";
+"subwoofer_disconnected" = "Not connected";
+"safety_title" = "Safety mode";
+"safety_desc" = "Limits sudden volume spikes";
+
+"detail_title" = "Device details";
+"detail_disconnected_hint" = "Connect to the bridge to see its input source and diagnostics.";
+"label_connection" = "Connection";
+"connection_bridge" = "LAN bridge (TCP → SPP)";
+"label_profile" = "Profile";
+"profile_fallback_name" = "SoundBar";
+
+"section_input_source" = "Input source";
+"source_unknown" = "Not available";
+"source_bluetooth" = "Bluetooth";
+"source_aux" = "AUX";
+"source_optical" = "Optical";
+"source_coaxial" = "Coaxial";
+"source_tv" = "TV";
+
+"section_diagnostics" = "Diagnostics";
+"diagnostics_firmware" = "Firmware version";
+"diagnostics_module" = "Module ID";
+"diagnostics_api" = "API version";
+"diagnostics_rssi" = "Signal strength";
+"diagnostics_battery" = "Battery";
+"diagnostics_empty" = "No diagnostic data reported";
+"value_dbm" = "%1$d dBm";
+"value_percent" = "%1$d%%";
+
+"error_invalid_address" = "Enter a valid bridge IP address and port (1–65535).";
+"error_connect_timeout" = "Connection timed out. Check that the bridge is running and on the same local network.";
+"error_connect_unreachable" = "Could not reach the bridge. Check the IP address, port and Local Network permission.";
+"error_bridge_closed" = "The bridge closed the connection. Check the bridge and the soundbar link.";
+"error_bridge_protocol" = "The bridge sent an unexpected response.";
+"error_profile_load" = "Unable to load the device profile.";
+"error_session_init" = "Unable to start a connection.";
+"error_command_failed" = "Command failed.";
+"error_status_failed" = "Could not read device status.";
+"error_diagnostics_failed" = "Could not read diagnostics.";
+"error_not_connected" = "The bridge is not connected.";

@@ -1,0 +1,95 @@
+/* OpenSoundCtl - open source Bluetooth audio peripheral control.
+ * Copyright (C) 2026 OpenSoundCtl contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+"app_name" = "OpenSoundCtl";
+"app_tagline" = "音响桥接控制";
+
+"action_settings" = "设置";
+"action_back" = "返回";
+"action_connect" = "连接桥";
+"action_disconnect" = "断开连接";
+"action_refresh_diagnostics" = "刷新诊断";
+"action_dismiss" = "关闭";
+
+"status_connecting" = "连接中…";
+"status_connected" = "已连接";
+"status_disconnected" = "未连接";
+
+"connect_title" = "连接你的音响";
+"connect_subtitle" = "通过局域网桥接控制音量、均衡器与声音模式。";
+
+"bridge_section_title" = "桥接器";
+"bridge_host_label" = "桥 IP 地址";
+"bridge_host_placeholder" = "192.168.1.50";
+"bridge_port_label" = "端口";
+"bridge_port_placeholder" = "8765";
+
+"bridge_help_title" = "需要同一局域网";
+"bridge_help_body" = "TCP↔SPP 桥需运行在与本 iPhone 同一局域网的手机或电脑上，并通过经典蓝牙 SPP 连接音响。";
+
+"demo_preview_action" = "预览已连接界面（调试）";
+"demo_preview_desc" = "仅调试构建可见，使用示例数据，不连接设备。";
+"demo_device_name" = "客厅音响";
+"demo_profile_name" = "SoundBar 2014";
+
+"disclaimer" = "非官方社区项目，与设备厂商无关，不提供固件升级。";
+
+"volume_title" = "音量";
+"volume_ring_desc" = "音量";
+
+"eq_title" = "均衡器";
+"eq_subtitle" = "选择聆听风格";
+"eq_preview_title" = "响应预览";
+"eq_flat" = "平坦";
+"eq_pop" = "流行";
+"eq_rock" = "摇滚";
+"eq_jazz" = "爵士";
+"eq_classical" = "古典";
+"eq_bass" = "低音";
+"eq_custom" = "自定义";
+
+"section_enhancements" = "声音增强";
+"subwoofer_title" = "低音炮";
+"subwoofer_connected" = "已连接";
+"subwoofer_disconnected" = "未连接";
+"safety_title" = "安全模式";
+"safety_desc" = "限制音量突然升高";
+
+"detail_title" = "设备详情";
+"detail_disconnected_hint" = "连接桥接器后可查看输入源和诊断信息。";
+"label_connection" = "连接方式";
+"connection_bridge" = "局域网桥（TCP → SPP）";
+"label_profile" = "配置文件";
+"profile_fallback_name" = "SoundBar";
+
+"section_input_source" = "输入源";
+"source_unknown" = "暂无数据";
+"source_bluetooth" = "蓝牙";
+"source_aux" = "AUX";
+"source_optical" = "光纤";
+"source_coaxial" = "同轴";
+"source_tv" = "电视";
+
+"section_diagnostics" = "诊断信息";
+"diagnostics_firmware" = "固件版本";
+"diagnostics_module" = "模块 ID";
+"diagnostics_api" = "API 版本";
+"diagnostics_rssi" = "信号强度";
+"diagnostics_battery" = "电量";
+"diagnostics_empty" = "设备未返回诊断数据";
+"value_dbm" = "%1$d dBm";
+"value_percent" = "%1$d%%";
+
+"error_invalid_address" = "请输入有效的桥 IP 地址和端口（1–65535）。";
+"error_connect_timeout" = "连接超时。请确认桥已启动并与手机在同一局域网。";
+"error_connect_unreachable" = "无法连接桥。请检查 IP、端口以及本地网络权限。";
+"error_bridge_closed" = "桥已断开连接。请检查桥和音响连接。";
+"error_bridge_protocol" = "桥返回了无法识别的数据。";
+"error_profile_load" = "无法加载设备配置。";
+"error_session_init" = "无法开始连接。";
+"error_command_failed" = "操作失败。";
+"error_status_failed" = "无法读取设备状态。";
+"error_diagnostics_failed" = "无法读取诊断信息。";
+"error_not_connected" = "桥未连接。";

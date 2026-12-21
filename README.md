@@ -52,7 +52,8 @@ flowchart LR
 | `profiles/` | Device data files (match rules, capability sets, command override tables) — no device names hardcoded |
 | `android/` | Kotlin + Compose UI, SPP implementation, JNI bridge to the core Session |
 | `cli/` | `osctl` command line, builds on Linux/macOS |
-| `ios/` | iOS route notes (placeholder, not implemented this cycle) |
+| `ios/` | iOS SwiftUI App (route 2: LAN TCP ↔ SPP bridge) + Objective-C++ core facade |
+| `bridge/` | TCP ↔ SPP reference bridge (Python stdlib) and protocol notes |
 | `tests/` | Lightweight assertion tests + golden frame replay, no external dependencies |
 | `scripts/` | `ci.sh` full self-check, `audit.sh` repository audit |
 | `docs/` | Protocol notes, compatibility matrix, self-check/review reports, icon & badges, emulator run log |
@@ -186,7 +187,7 @@ Profile JSON schema example (placeholder values, structure only):
 
 ## Known limitations
 
-- Classic SPP is not available natively on iOS; `platform/ios/README.md` describes the future BLE-verification or external-bridge route, not implemented this cycle.
+- Classic SPP is not available natively on iOS. The iOS SwiftUI app therefore uses route 2: it connects over LAN TCP to a small TCP ↔ SPP reference bridge (Classic SPP on the bridge side) and reuses the same C++20 core; see [docs/ios-bridge.md](docs/ios-bridge.md) and [bridge/README.md](bridge/README.md). On-device iOS calibration is still pending.
 - No DFU/firmware upgrade, no cloud/networking features, no non-audio devices.
 - GAIA frames follow the public constants and semantics; command override values in Profiles come from community clues and must be calibrated on hardware before claiming “verified”.
 - All high-level commands are synchronous request/response; device-initiated events are dispatched via the `GaiaClient` event callback; the Android UI currently shows polled status only.

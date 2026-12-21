@@ -4,4 +4,15 @@ platform/android/.gradle/
 platform/android/local.properties
 platform/android/app/build/
 platform/android/app/.cxx/
+android/app/.cxx/
+android/app/build/
+android/.gradle/
 *.class
+
+__pycache__/
+*.pyc
+build/ios-device/
+build/ios-sim/
+ios/OpenSoundCtl/*.xcodeproj/xcuserdata/
+ios/OpenSoundCtl/*.xcworkspace/xcuserdata/
+*.xcuserstate

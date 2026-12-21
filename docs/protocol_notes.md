@@ -92,3 +92,10 @@ Disconnected ──────────────> Connecting ──> Read
 - 所有外部输入都经过长度检查；容器访问使用 `at`/迭代器界限或显式 size 检查。
 - JSON 解析器为自写轻量实现，限制嵌套深度，拒绝非法转义和非法数值；不引入第三方依赖。
 - JNI 边界检查空指针、异常与全局引用释放；Kotlin 读线程只调用 `pushData`，不直接访问 Session。
+
+
+## iOS 桥接（路线 2）
+
+iOS 无公开 Classic SPP/RFCOMM API，App 通过局域网 TCP 连接参考桥（`[u32 len][payload]` 帧 + 空帧心跳），
+桥把字节流透传给音响 SPP；iOS target 直接编译 `core/src/*.cpp` 并复用 `ITransport`/`Session` 语义层。
+协议参数、复用结构与验证说明见 [ios-bridge.md](ios-bridge.md)，参考桥用法见 [bridge/README.md](../bridge/README.md)。

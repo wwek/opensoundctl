@@ -1,3 +1,0 @@
-/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/android/app/.cxx/Debug/4m5u2hx2/x86/CMakeFiles/opensoundctl_jni.dir
-/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/android/app/.cxx/Debug/4m5u2hx2/x86/CMakeFiles/edit_cache.dir
-/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/android/app/.cxx/Debug/4m5u2hx2/x86/CMakeFiles/rebuild_cache.dir

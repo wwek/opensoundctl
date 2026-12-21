@@ -12,7 +12,8 @@
 | 其他 SPP 音频外设 | 经典蓝牙 SPP | 无 | 待验证 | 需新增 Profile；仅有 SPP UUID 不会被自动匹配 |
 | Android（API 26+） | BluetoothSocket RFCOMM | 同上 | 待验证 | 需要 `BLUETOOTH_CONNECT` 运行时权限；无真机不跑仪器测试 |
 | Linux / macOS CLI | RFCOMM socket | 同上 | 部分验证 | 构建与无设备错误路径已自动化；真机连接待验证 |
-| iOS 原生 | Classic SPP 不可用 | — | 不支持 | 见 `ios/README.md` |
+| iOS 原生 SPP | Classic SPP 不可用 | — | 不支持 | iOS 无公开 Classic SPP/RFCOMM API，见 `ios/README.md` |
+| iOS App（路线 2：局域网 TCP ↔ SPP 桥） | `Network.framework` TCP → 参考桥 → 经典蓝牙 SPP | `soundbar_2014_spp` | 待验证 | 见 `docs/ios-bridge.md`、`bridge/README.md`；真机编译/装机/桥链路待 macOS + 真机实测 |
 | DFU / 固件升级 | — | — | 不支持 | 本期明确不做 |
 | 电视/灯/扫地机等非音频设备 | — | — | 不支持 | 不属于项目范围 |
 

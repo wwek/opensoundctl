@@ -63,7 +63,8 @@ cd ../../ && scripts/audit.sh
 ## 路线
 
 - 近期：在设备上实测校准命令覆写表，补充 golden 帧样例，完善兼容性矩阵。
-- 后续：更多设备 Profile；iOS 通过 BLE 验证或外部桥接的可行性评估。
+- iOS：已实现路线 2（SwiftUI App 经局域网 TCP ↔ SPP 参考桥复用同一 C++20 core），见 `docs/ios-bridge.md`、`ios/README.md`、`bridge/README.md`；真机校准待完成。
+- 后续：更多设备 Profile。
 - 不在路线内：DFU、云服务、非音频设备。
 
 ## 支持的设备

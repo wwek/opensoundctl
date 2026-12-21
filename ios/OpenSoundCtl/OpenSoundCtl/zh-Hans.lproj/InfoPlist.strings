@@ -1,0 +1,6 @@
+/* OpenSoundCtl - open source Bluetooth audio peripheral control.
+ * Copyright (C) 2026 OpenSoundCtl contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+"CFBundleDisplayName" = "OpenSoundCtl";
+"NSLocalNetworkUsageDescription" = "OpenSoundCtl 需要访问本地网络，以连接同一局域网内的音响桥接器。";

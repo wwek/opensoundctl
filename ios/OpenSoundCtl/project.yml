@@ -1,0 +1,62 @@
+# OpenSoundCtl - open source Bluetooth audio peripheral control.
+# Copyright (C) 2026 OpenSoundCtl contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# XcodeGen spec mirroring the committed OpenSoundCtl.xcodeproj. Regenerate with:
+#   cd ios/OpenSoundCtl && xcodegen generate
+name: OpenSoundCtl
+
+options:
+  bundleIdPrefix: com.iamle
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  knownRegions:
+    - en
+    - Base
+    - zh-Hans
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    CLANG_CXX_LANGUAGE_STANDARD: "c++20"
+    CLANG_CXX_LIBRARY: "libc++"
+    SDKROOT: iphoneos
+
+targets:
+  OpenSoundCtl:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: OpenSoundCtl
+        excludes:
+          - Info.plist
+      - path: ../../core/src
+      - path: ../../core/include
+      - path: ../../profiles
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iamle.opensoundctl
+        PRODUCT_NAME: OpenSoundCtl
+        INFOPLIST_FILE: OpenSoundCtl/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_OBJC_BRIDGING_HEADER: OpenSoundCtl/OpenSoundCtl-Bridging-Header.h
+        HEADER_SEARCH_PATHS:
+          - $(SRCROOT)/../../core/include
+          - $(SRCROOT)/../../core/src
+          - $(SRCROOT)/OpenSoundCtl
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/Frameworks"

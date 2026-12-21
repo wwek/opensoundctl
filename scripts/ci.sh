@@ -11,7 +11,7 @@ mkdir -p "$LOG_DIR"
 
 step() { printf '\n===== %s =====\n' "$1"; }
 
-step "1/5 CMake configure and build (warnings are errors for this project)"
+step "1/6 CMake configure and build (warnings are errors for this project)"
 cmake -S . -B build > "$LOG_DIR/cmake.log" 2>&1
 cmake --build build -j"$(nproc)" 2>&1 | tee "$LOG_DIR/build.log"
 if grep -qi 'warning:' "$LOG_DIR/build.log"; then
@@ -21,10 +21,10 @@ if grep -qi 'warning:' "$LOG_DIR/build.log"; then
 fi
 echo "build: 0 errors, 0 warnings"
 
-step "2/5 ctest"
+step "2/6 ctest"
 ctest --test-dir build --output-on-failure 2>&1 | tee "$LOG_DIR/ctest.log"
 
-step "3/5 CLI smoke: no Bluetooth environment must print a clear error and exit 2"
+step "3/6 CLI smoke: no Bluetooth environment must print a clear error and exit 2"
 set +e
 CLI_OUTPUT="$(./build/osctl list 2>&1)"
 CLI_RC=$?
@@ -40,7 +40,7 @@ if ! printf '%s' "$CLI_OUTPUT" | grep -qi 'bluetooth'; then
 fi
 echo "cli: exit=2 with clear message"
 
-step "4/5 Android assembleDebug (no instrumented tests: no device attached)"
+step "4/6 Android assembleDebug (no instrumented tests: no device attached)"
 if [ -z "${JAVA_HOME:-}" ] || [ ! -x "$JAVA_HOME/bin/java" ]; then
     if [ -x /usr/lib/jvm/java-17-openjdk-amd64/bin/java ]; then
         export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
@@ -58,7 +58,10 @@ fi
 ) | tee "$LOG_DIR/android.log"
 echo "android: assembleDebug completed"
 
-step "5/5 repository audit"
+step "5/6 bridge protocol tests (stdlib only)"
+python3 bridge/test_bridge.py -v 2>&1 | tee "$LOG_DIR/bridge.log"
+
+step "6/6 repository audit"
 ./scripts/audit.sh 2>&1 | tee "$LOG_DIR/audit.log"
 
 echo

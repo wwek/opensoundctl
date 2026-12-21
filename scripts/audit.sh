@@ -38,6 +38,27 @@ required=(
   android/app/src/main/jni/CMakeLists.txt
   android/app/src/main/jni/jni_bridge.cpp
   ios/README.md
+  ios/OpenSoundCtl/project.yml
+  ios/OpenSoundCtl/OpenSoundCtl.xcodeproj/project.pbxproj
+  ios/OpenSoundCtl/OpenSoundCtl.xcodeproj/xcshareddata/xcschemes/OpenSoundCtl.xcscheme
+  ios/OpenSoundCtl/OpenSoundCtl/OpenSoundCtlApp.swift
+  ios/OpenSoundCtl/OpenSoundCtl/ContentView.swift
+  ios/OpenSoundCtl/OpenSoundCtl/AppModel.swift
+  ios/OpenSoundCtl/OpenSoundCtl/CoreService.swift
+  ios/OpenSoundCtl/OpenSoundCtl/BridgeTcpTransport.swift
+  ios/OpenSoundCtl/OpenSoundCtl/AppTheme.swift
+  ios/OpenSoundCtl/OpenSoundCtl/Components.swift
+  ios/OpenSoundCtl/OpenSoundCtl/CoreBridge.h
+  ios/OpenSoundCtl/OpenSoundCtl/CoreBridge.mm
+  ios/OpenSoundCtl/OpenSoundCtl/OpenSoundCtl-Bridging-Header.h
+  ios/OpenSoundCtl/OpenSoundCtl/Info.plist
+  ios/OpenSoundCtl/OpenSoundCtl/en.lproj/Localizable.strings
+  ios/OpenSoundCtl/OpenSoundCtl/zh-Hans.lproj/Localizable.strings
+  ios/OpenSoundCtl/OpenSoundCtl/en.lproj/InfoPlist.strings
+  ios/OpenSoundCtl/OpenSoundCtl/zh-Hans.lproj/InfoPlist.strings
+  bridge/spp_tcp_bridge.py bridge/test_bridge.py bridge/README.md
+  docs/ios-bridge.md AGENTS.md
+  scripts/ios-device-build.sh scripts/ios-simulator-screenshots.sh
   tests/test_support.hpp tests/test_frame.cpp tests/test_commands.cpp
   tests/test_profile.cpp tests/test_session_mock.cpp
   docs/protocol_notes.md docs/compatibility.md docs/selfcheck-report.md
@@ -57,13 +78,13 @@ fi
 header_missing=0
 while IFS= read -r -d '' file; do
     case "$file" in
-        ./build/*|*/.git/*|*/.gradle/*|*/.cxx/*) continue ;;
+        ./build/*|*/.git/*|*/.gradle/*|*/.cxx/*|*/__pycache__/*|./docs/screenshots/*) continue ;;
     esac
     if ! grep -qE 'SPDX-License-Identifier: GPL-3.0-or-later|GPL-3.0-or-later' "$file"; then
         printf '  missing header: %s\n' "$file" >&2
         header_missing=$((header_missing + 1))
     fi
-done < <(find . -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.kt' -o -name '*.sh' -o -name '*.gradle' -o -name 'CMakeLists.txt' \) -print0)
+done < <(find . -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.mm' -o -name '*.swift' -o -name '*.py' -o -name '*.kt' -o -name '*.sh' -o -name '*.gradle' -o -name 'CMakeLists.txt' \) -print0)
 if [ "$header_missing" -ne 0 ]; then
     fail "$header_missing source files lack GPL header"
 fi
