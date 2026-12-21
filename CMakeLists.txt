@@ -29,7 +29,7 @@ target_compile_definitions(opensoundctl_core PUBLIC
 )
 target_compile_options(opensoundctl_core PRIVATE -Wall -Wextra -Wpedantic)
 
-add_executable(osctl platform/cli/main.cpp platform/cli/rfcomm_transport.cpp)
+add_executable(osctl cli/main.cpp cli/rfcomm_transport.cpp)
 target_link_libraries(osctl PRIVATE opensoundctl_core)
 target_compile_options(osctl PRIVATE -Wall -Wextra -Wpedantic)
 

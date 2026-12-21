@@ -12,7 +12,7 @@
 | 其他 SPP 音频外设 | 经典蓝牙 SPP | 无 | 待验证 | 需新增 Profile；仅有 SPP UUID 不会被自动匹配 |
 | Android（API 26+） | BluetoothSocket RFCOMM | 同上 | 待验证 | 需要 `BLUETOOTH_CONNECT` 运行时权限；无真机不跑仪器测试 |
 | Linux / macOS CLI | RFCOMM socket | 同上 | 部分验证 | 构建与无设备错误路径已自动化；真机连接待验证 |
-| iOS 原生 | Classic SPP 不可用 | — | 不支持 | 见 `platform/ios/README.md` |
+| iOS 原生 | Classic SPP 不可用 | — | 不支持 | 见 `ios/README.md` |
 | DFU / 固件升级 | — | — | 不支持 | 本期明确不做 |
 | 电视/灯/扫地机等非音频设备 | — | — | 不支持 | 不属于项目范围 |
 

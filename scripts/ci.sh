@@ -49,11 +49,11 @@ fi
 if [ -z "${ANDROID_HOME:-}" ] && [ -d "$HOME/Android/Sdk" ]; then
     export ANDROID_HOME="$HOME/Android/Sdk"
 fi
-if [ ! -f platform/android/local.properties ] && [ -n "${ANDROID_HOME:-}" ]; then
-    printf 'sdk.dir=%s\n' "$ANDROID_HOME" > platform/android/local.properties
+if [ ! -f android/local.properties ] && [ -n "${ANDROID_HOME:-}" ]; then
+    printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
 fi
 (
-    cd platform/android
+    cd android
     ./gradlew assembleDebug --no-daemon 2>&1
 ) | tee "$LOG_DIR/android.log"
 echo "android: assembleDebug completed"

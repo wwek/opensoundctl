@@ -1,0 +1,8 @@
+# ninja log v5
+1	394	1797821638832211651	CMakeFiles/opensoundctl_jni.dir/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/core/src/gaia_frame.cpp.o	bad9f4d5d0d0cd73
+1	439	1797821638877130659	CMakeFiles/opensoundctl_jni.dir/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/core/src/gaia_client.cpp.o	ca873615823e0b00
+1	456	1797821638895064354	CMakeFiles/opensoundctl_jni.dir/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/core/src/json.cpp.o	353acdf635b3c20
+2	579	1797821639014510957	CMakeFiles/opensoundctl_jni.dir/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/core/src/session.cpp.o	24ead9764f07d241
+2	753	1797821639188830944	CMakeFiles/opensoundctl_jni.dir/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/core/src/registry.cpp.o	cd879bf535739e4d
+0	827	1797821639259493964	CMakeFiles/opensoundctl_jni.dir/jni_bridge.cpp.o	470c14e2906b524
+827	894	1797821639323259091	/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/android/app/build/intermediates/cxx/Debug/4m5u2hx2/obj/x86_64/libopensoundctl_jni.so	24697bf4d9697e4e

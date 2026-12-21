@@ -24,20 +24,20 @@ required=(
   core/src/gaia_frame.cpp core/src/gaia_client.cpp core/src/json.cpp
   core/src/registry.cpp core/src/session.cpp
   profiles/xiaomi_soundbar_2014.json
-  platform/cli/main.cpp platform/cli/rfcomm_transport.hpp platform/cli/rfcomm_transport.cpp
-  platform/android/settings.gradle platform/android/build.gradle
-  platform/android/gradle.properties platform/android/gradlew
-  platform/android/gradle/wrapper/gradle-wrapper.jar
-  platform/android/gradle/wrapper/gradle-wrapper.properties
-  platform/android/app/build.gradle
-  platform/android/app/src/main/AndroidManifest.xml
-  platform/android/app/src/main/java/org/opensoundctl/app/MainActivity.kt
-  platform/android/app/src/main/java/org/opensoundctl/app/DeviceRepository.kt
-  platform/android/app/src/main/java/org/opensoundctl/app/NativeBridge.kt
-  platform/android/app/src/main/java/org/opensoundctl/app/SppTransport.kt
-  platform/android/app/src/main/jni/CMakeLists.txt
-  platform/android/app/src/main/jni/jni_bridge.cpp
-  platform/ios/README.md
+  cli/main.cpp cli/rfcomm_transport.hpp cli/rfcomm_transport.cpp
+  android/settings.gradle android/build.gradle
+  android/gradle.properties android/gradlew
+  android/gradle/wrapper/gradle-wrapper.jar
+  android/gradle/wrapper/gradle-wrapper.properties
+  android/app/build.gradle
+  android/app/src/main/AndroidManifest.xml
+  android/app/src/main/java/org/opensoundctl/app/MainActivity.kt
+  android/app/src/main/java/org/opensoundctl/app/DeviceRepository.kt
+  android/app/src/main/java/org/opensoundctl/app/NativeBridge.kt
+  android/app/src/main/java/org/opensoundctl/app/SppTransport.kt
+  android/app/src/main/jni/CMakeLists.txt
+  android/app/src/main/jni/jni_bridge.cpp
+  ios/README.md
   tests/test_support.hpp tests/test_frame.cpp tests/test_commands.cpp
   tests/test_profile.cpp tests/test_session_mock.cpp
   docs/protocol_notes.md docs/compatibility.md docs/selfcheck-report.md

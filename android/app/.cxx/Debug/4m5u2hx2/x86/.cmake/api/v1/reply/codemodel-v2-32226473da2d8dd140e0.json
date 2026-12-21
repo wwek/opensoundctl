@@ -1,0 +1,60 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.6.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "opensoundctl_jni",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "opensoundctl_jni::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-opensoundctl_jni-Debug-6f451aef41feb23695c9.json",
+					"name" : "opensoundctl_jni",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/android/app/.cxx/Debug/4m5u2hx2/x86",
+		"source" : "/private/var/folders/75/b46v7n4j52g8xnq6jljzv5340000gn/T/opencode/osc-restruct/android/app/src/main/jni"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

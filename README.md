@@ -50,9 +50,9 @@ flowchart LR
 | --- | --- |
 | `core/` | C++20 pure-std core: frames, client, capabilities, Profile, Session, registry |
 | `profiles/` | Device data files (match rules, capability sets, command override tables) — no device names hardcoded |
-| `platform/android/` | Kotlin + Compose UI, SPP implementation, JNI bridge to the core Session |
-| `platform/cli/` | `osctl` command line, builds on Linux/macOS |
-| `platform/ios/` | iOS route notes (placeholder, not implemented this cycle) |
+| `android/` | Kotlin + Compose UI, SPP implementation, JNI bridge to the core Session |
+| `cli/` | `osctl` command line, builds on Linux/macOS |
+| `ios/` | iOS route notes (placeholder, not implemented this cycle) |
 | `tests/` | Lightweight assertion tests + golden frame replay, no external dependencies |
 | `scripts/` | `ci.sh` full self-check, `audit.sh` repository audit |
 | `docs/` | Protocol notes, compatibility matrix, self-check/review reports, icon & badges, emulator run log |
@@ -68,8 +68,8 @@ ctest --test-dir build --output-on-failure
 # 2. CLI smoke (on machines without Bluetooth it prints a clear hint and exits 2)
 ./build/osctl list; echo "exit=$?"
 
-# 3. Android (needs ANDROID_HOME or platform/android/local.properties)
-cd platform/android
+# 3. Android (needs ANDROID_HOME or android/local.properties)
+cd android
 ./gradlew assembleDebug
 
 # 4. Full self-check & audit

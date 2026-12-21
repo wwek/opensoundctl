@@ -35,7 +35,7 @@ cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build --output-on-failure
 ./build/osctl list
-cd platform/android && ./gradlew assembleDebug
+cd android && ./gradlew assembleDebug
 cd ../../ && scripts/audit.sh
 ```
 

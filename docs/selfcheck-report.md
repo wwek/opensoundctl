@@ -75,8 +75,8 @@ CMakeLists.txt  LICENSE  README.md  README.zh-CN.md  .gitignore
 core/include/opensoundctl/{transport,gaia_frame,gaia_commands,gaia_client,profile,registry,capabilities,session,result}.hpp
 core/src/{gaia_frame,gaia_client,json,registry,session}.cpp
 profiles/xiaomi_soundbar_2014.json
-platform/cli/{main.cpp,rfcomm_transport.hpp,rfcomm_transport.cpp}
-platform/android/{settings.gradle,build.gradle,gradle.properties,gradlew,gradle/wrapper/*,local.properties.example}
+cli/{main.cpp,rfcomm_transport.hpp,rfcomm_transport.cpp}
+android/{settings.gradle,build.gradle,gradle.properties,gradlew,gradle/wrapper/*,local.properties.example}
 platform/android/app/{build.gradle,proguard-rules.pro,src/main/AndroidManifest.xml}
 platform/android/app/src/main/java/org/opensoundctl/app/{MainActivity,DeviceRepository,NativeBridge,SppTransport}.kt
 platform/android/app/src/main/jni/{CMakeLists.txt,jni_bridge.cpp}
