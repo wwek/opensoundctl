@@ -83,7 +83,7 @@ final class AppModel: ObservableObject {
         disconnectState()
         isConnecting = true
         isDemoMode = false
-        service.connect(host: trimmedHost, port: portValue, onDisconnect: { [weak self] _ in
+        service.connect(host: trimmedHost, port: portValue, onDisconnect: { [weak self] _, _ in
             DispatchQueue.main.async {
                 self?.bridgeDidDisconnect()
             }
@@ -446,6 +446,6 @@ final class AppModel: ObservableObject {
 
 private extension Int {
     func clamped(to range: ClosedRange<Int>) -> Int {
-        min(max(self, range.lowerBound), range.upperBound)
+        Swift.min(Swift.max(self, range.lowerBound), range.upperBound)
     }
 }

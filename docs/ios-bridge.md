@@ -141,3 +141,13 @@ scripts/ios-simulator-screenshots.sh
 - 参考桥单客户端；需要多客户端或自动重连时可在桥侧扩展，协议不变。
 - 参考实现不内嵌 BLE；若未来走 BLE 路线，可新增 `ITransport` 实现复用同一 core。
 - 协议数值与 Profile 命令覆写仍是“待真机验证”，详见 [compatibility.md](compatibility.md)。
+
+## 验证状态（2026-12-21，macOS Xcode 27.2）
+
+- 真机构建：`xcodebuild` iPhone-1 (00008140-00015DA6026B001C, iPhone 16) Debug 构建成功（ASC API key 自动签名，Team 34FRL39XPF，Bundle `com.iamle.opensoundctl`）。
+- 真机安装与启动：`devicectl device install app` 安装成功，`devicectl device process launch` 启动成功，进程 8 秒后仍存活（无启动崩溃）。
+- 崩溃检查：本地 CrashReporter 目录当日无新增 `.ips`。
+- 真机截图：连接页已截取（1179x2556），界面元素齐全（桥 IP/端口输入、连接按钮、状态行、局域网说明卡、调试预览入口、免责声明）。
+- 模拟器截图：iPhone 17 模拟器产出 connect / dashboard / eq-bass / detail / connect-error 共 5 张，见 `docs/screenshots/ios/`。
+- 构建期修复两处编译错误（Linux worker 未能预编译 iOS 目标）：`AppModel.swift` 的 `Int.clamped` 扩展内 `min/max` 被实例方法遮蔽 → 改 `Swift.min/Swift.max`；`CoreService.swift` 的 `onDisconnect` 回调签名 `(Int)` 与 `BridgeTcpTransport` 的 `(Int, String)` 不一致 → 对齐为双参。
+- 未验证项：真实桥 + 真实音响端到端连通（需要硬件现场），真机假 IP 错误路径人工点击确认（模拟器已覆盖 connect-error 场景）。

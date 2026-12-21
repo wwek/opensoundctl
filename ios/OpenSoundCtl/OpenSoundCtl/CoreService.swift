@@ -39,7 +39,7 @@ final class CoreService {
     var hasProfile: Bool { profileJSON != nil }
 
     func connect(host: String, port: UInt16,
-                 onDisconnect: @escaping (Int) -> Void,
+                 onDisconnect: @escaping (Int, String) -> Void,
                  completion: @escaping (ConnectFailure?) -> Void) {
         queue.async {
             self.closeLocked()
@@ -48,8 +48,8 @@ final class CoreService {
                 return
             }
             let transport = BridgeTcpTransport(host: host, port: port)
-            transport.onDisconnect = { code in
-                onDisconnect(code)
+            transport.onDisconnect = { code, reason in
+                onDisconnect(code, reason)
             }
             let core = CoreBridge(transport: transport, profileJSON: profile)
             if !core.connect() {
