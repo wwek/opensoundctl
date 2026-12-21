@@ -41,10 +41,7 @@ emulator -avd osctl -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
 
 截图（`docs/screenshots/`）：
 
-- `emulator-permission.png` — 首次启动的系统权限对话框
-- `emulator-home.png` — 授权后的主界面（设备卡 + 控制卡）
-- `emulator-scan.png` — 点击「扫描」后的降级提示（无蓝牙环境）
-- `emulator-control.png` — 下滑后的控制/状态/诊断卡
+- 旧版调试 UI 的 4 张模拟器截图（emulator-*.png）已随 v2 商业级 UI 改版删除；当前 UI 截图见 `docs/screenshots/ui-v2/` 与 [docs/ui-design.md](ui-design.md)。
 
 ## 崩溃检查
 
