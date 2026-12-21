@@ -8,7 +8,7 @@
 
 | 设备/平台 | 传输 | Profile | 状态 | 备注 |
 | --- | --- | --- | --- | --- |
-| 2014 年电视配套回音壁（社区协议适配资料） | 经典蓝牙 SPP | `soundbar_2014_spp` | 待验证 | 名称前缀与命令覆写来自社区线索；需真机校准 |
+| 2014 年电视配套回音壁（社区资料） | 经典蓝牙 SPP | `soundbar_2014_spp` | 待验证 | 名称前缀与命令覆写来自社区线索；需设备实测校准 |
 | 其他 SPP 音频外设 | 经典蓝牙 SPP | 无 | 待验证 | 需新增 Profile；仅有 SPP UUID 不会被自动匹配 |
 | Android（API 26+） | BluetoothSocket RFCOMM | 同上 | 待验证 | 需要 `BLUETOOTH_CONNECT` 运行时权限；无真机不跑仪器测试 |
 | Linux / macOS CLI | RFCOMM socket | 同上 | 部分验证 | 构建与无设备错误路径已自动化；真机连接待验证 |
@@ -36,7 +36,7 @@ P2-4（Kotlin 权限回调改用 `ActivityResultLauncher`，消除 assembleDebug
 
 | 编号 | 已知项 | 现状与风险 | 建议 |
 | --- | --- | --- | --- |
-| P2-3 | 协议表述的可核实性 | 帧格式与文档自洽并声明未真机验证，但“公开 CSR GAIA 语义”缺少引用；任务材料中的 version/checksum 说法与文档不同 | 真机设备实测后按实测重写措辞，明确区分“本项目自定义实现”与外部规范 |
+| P2-3 | 协议表述的可核实性 | 帧格式与文档自洽并声明未真机验证，但“公开 CSR GAIA 语义”缺少引用；任务材料中的 version/checksum 说法与文档不同 | 设备实测后按结果重写措辞，明确区分“本项目自定义实现”与外部规范 |
 | P2-5 | JNI 每次能力调用都 `connect()` | `connect()` 在 Ready 时幂等，但状态异常会在普通读操作里触发阻塞的 `BluetoothSocket.connect()` | 入口先检查 Session 状态，不是 Ready 就直接返回 `NotConnected` |
 | P2-6 | Kotlin 读线程字段可见性 | `nativeHandle` / `reading` 非 `@Volatile`，`dispose()` 后读循环可能多跑一段；native 侧句柄校验避免 UAF | 改为 `@Volatile` 或 `AtomicLong` |
 | P2-7 | JSON 解析器非严格 | 手写解析限制深度 32 且无越界路径，但接受 `1.` 这类非标准数字，孤立代理项会生成非法 UTF-8 | 若 profile 来自外部，补严格数字/Unicode 校验 |

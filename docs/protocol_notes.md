@@ -1,6 +1,6 @@
 # 协议笔记：GAIA 帧与命令表
 
-本文记录 OpenSoundCtl 使用的协议事实与 clean-room 设计选择。实现只依据公开的 GAIA 常量名/语义和社区协议适配得到的
+本文记录 OpenSoundCtl 使用的协议事实与 独立实现 设计选择。实现只依据公开的 GAIA 常量名/语义和社区整理得到的
 事实性线索，未复制任何闭源实现的源码。
 
 ## 已核实的事实依据
@@ -72,7 +72,7 @@ DFU 系列命令存在但**本项目不实现**。
 | `subwoofer_get` / `safety_get` / `safety_set` | 低音炮连接状态、安全模式 |
 | `api_version_get` / `module_id_get` / `application_version_get` / `rssi_get` / `battery_get` | 诊断 |
 
-数值来自社区线索，未真机验证前不应视为设备实测值；真机设备实测后只改 JSON，不改核心算法。
+数值来自社区线索，未实测前不应视为设备实测值；设备实测后只改 JSON，不改核心算法。
 
 ## Session 状态机
 

@@ -13,7 +13,7 @@
 </p>
 
 OpenSoundCtl 是一个开源、跨平台（核心为 C++20，零平台 API 依赖）的蓝牙音频外设设置与控制项目。
-首个目标设备是 2014 年某国产电视配套回音壁（见 [docs/compatibility.md](docs/compatibility.md)），依据社区公开的协议适配资料做 clean-room 实现。
+首个目标设备是 2014 年某国产电视配套回音壁（见 [docs/compatibility.md](docs/compatibility.md)），基于社区公开资料对该设备协议的中性实现。
 项目定位为 right-to-repair 社区项目，**不是收入项目**；不使用任何硬件厂商商标做宣传。
 
 - 许可证：GPL-3.0-or-later（见 [LICENSE](LICENSE)）
@@ -199,20 +199,31 @@ Profile JSON schema 示例（占位值，仅示意结构）：
 
 - iOS 原生 Classic SPP 不可用；`platform/ios/README.md` 描述后续 BLE 验证或外部桥接路线，本期不实现。
 - 不做 DFU/固件升级，不做云/联网功能，不适配非音频设备。
-- GAIA 帧按公开常量与公开语义 clean-room 实现；Profile 中的命令覆写值来自社区线索，需在真机上设备实测校准后才能声明“已验证”。
+- GAIA 帧按公开常量与公开语义实现；Profile 中的命令覆写值来自社区线索，需在设备上实测校准后才能声明“已验证”。
 - 所有高层命令均为同步请求/响应；固件主动事件通过 `GaiaClient` 事件回调分发，Android UI 当前只展示轮询状态。
 
 ## 免责声明
 
 - 本项目为**非官方**社区项目，与任何硬件厂商无关；文档与代码中不使用、也不获得任何商标授权。
-- 实现基于公开协议常量名/语义与社区协议适配得到的事实性线索（clean-room），不复制任何闭源代码。
+- 实现基于公开协议常量名/语义与社区整理的事实性资料，不复制任何闭源代码。
 - Profile 匹配字符串仅用于识别设备广播，不构成任何厂商背书；兼容设备清单见 [docs/compatibility.md](docs/compatibility.md)。
+
+## Supported devices / 支持的设备
+
+OpenSoundCtl 以「设备 Profile」方式扩展支持范围。当前内置：
+
+| 设备 | 传输 | 状态 |
+|---|---|---|
+| 2014 年电视配套回音壁（社区资料） | 蓝牙经典 SPP | 待设备实测校准 |
+
+新增设备 = 在 `profiles/` 添加一个 JSON（匹配规则 + 命令覆写），并在 `docs/compatibility.md` 登记；无需改动核心代码。欢迎提交 Issue/PR 扩充设备支持。
+
 - 蓝牙音频外设属于第三方硬件：使用本项目造成的音量突变、设备状态异常等风险由使用者自担；请勿在影响他人的场合测试。
 
 ## English summary
 
-OpenSoundCtl is a GPL-3.0-or-later, clean-room control utility for a 2014 television soundbar
-supported by community protocol adaptation. The C++20 core is platform-independent; Android
+OpenSoundCtl is a GPL-3.0-or-later control utility for a 2014 television soundbar,
+maintained by the community. The C++20 core is platform-independent; Android
 (minSdk 26) uses Classic Bluetooth SPP via JNI, and `osctl` runs on Linux/macOS. Profiles are
 JSON data, not hardcoded device names. No firmware upgrade, cloud service, or iOS SPP
 implementation is included. The app declares no INTERNET permission. Hardware calibration is
