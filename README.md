@@ -116,7 +116,7 @@ Environment variables:
 - **No `INTERNET` permission declared**: the app never goes online or uploads anything.
 - Full emulator run log (KVM acceleration, cold-start time, screenshots, crash check): [docs/emulator-run.md](docs/emulator-run.md).
 
-![OpenSoundCtl Android UI](docs/screenshots/ui-v2/home-connected.png)
+![OpenSoundCtl Android UI](docs/screenshots/home-connected.png)
 
 ## Best practices (usage & safety)
 

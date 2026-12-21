@@ -41,7 +41,7 @@ emulator -avd osctl -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
 
 截图（`docs/screenshots/`）：
 
-- 旧版调试 UI 的 4 张模拟器截图（emulator-*.png）已随 v2 商业级 UI 改版删除；当前 UI 截图见 `docs/screenshots/ui-v2/` 与 [docs/ui-design.md](ui-design.md)。
+- 旧版调试 UI 的 4 张模拟器截图（emulator-*.png）已随 v2 商业级 UI 改版删除；当前 UI 截图见 `docs/screenshots/` 与 [docs/ui-design.md](ui-design.md)。
 
 ## 崩溃检查
 

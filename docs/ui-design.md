@@ -82,7 +82,7 @@
 - **本地化**：所有可见文案位于 `res/values/strings.xml`（默认英文）与 `res/values-zh-rCN/strings.xml`（简体中文）。
 - **兼容性**：保持 Compose 1.5.4 / Material3 1.1.2 / AGP 8.1.4 / Gradle 8.4，无新增依赖；minSdk 26，未请求新权限；未使用 API 27+ 专有接口。DEBUG 演示数据仅在可调试构建中可见。
 
-## 截图（docs/screenshots/ui-v2/）
+## 截图（docs/screenshots/）
 
 | 文件 | 内容 |
 | --- | --- |
