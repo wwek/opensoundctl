@@ -1,5 +1,7 @@
 # OpenSoundCtl 中文说明
 
+语言 / Languages：🇨🇳 简体中文主文档见 [README.md](README.md)（含徽章、CLI 速查表、最佳实践与贡献指南）；🇬🇧 English 摘要见 [README.md 的 English summary](README.md#english-summary)。本页是面向贡献者的中文深入说明。
+
 ## 为什么做
 
 很多 2014 年前后的蓝牙音响仍然可用，但厂商 App 已经停止维护。OpenSoundCtl 把“能做什么”写成开放数据（Profile），

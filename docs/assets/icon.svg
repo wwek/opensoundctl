@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="OpenSoundCtl icon: waveform, Bluetooth rune and EQ sliders">
+  <!-- OpenSoundCtl icon. GPL-3.0-or-later. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="1" stop-color="#17253e"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)" stroke="#223655" stroke-width="2"/>
+  <!-- Bluetooth rune watermark -->
+  <g transform="translate(64 56)" fill="none" stroke="#3d5a8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+    <path d="M0 -28 V28"/>
+    <path d="M0 -28 L15 -13 L-15 15"/>
+    <path d="M0 28 L15 13 L-15 -15"/>
+  </g>
+  <!-- waveform bars -->
+  <g fill="url(#wave)">
+    <rect x="18" y="51" width="8" height="14" rx="4"/>
+    <rect x="32" y="45" width="8" height="26" rx="4"/>
+    <rect x="46" y="38" width="8" height="40" rx="4"/>
+    <rect x="60" y="32" width="8" height="52" rx="4"/>
+    <rect x="74" y="38" width="8" height="40" rx="4"/>
+    <rect x="88" y="45" width="8" height="26" rx="4"/>
+    <rect x="102" y="51" width="8" height="14" rx="4"/>
+  </g>
+  <!-- EQ sliders -->
+  <g stroke="#64748b" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <line x1="24" y1="96" x2="104" y2="96"/>
+    <line x1="24" y1="110" x2="104" y2="110"/>
+  </g>
+  <circle cx="44" cy="96" r="6" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="84" cy="110" r="6" fill="#e2e8f0" stroke="#818cf8" stroke-width="2.5"/>
+</svg>

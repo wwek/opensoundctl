@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="20" viewBox="0 0 112 20" role="img" aria-label="language: C++20">
+  <!-- OpenSoundCtl badge. GPL-3.0-or-later. -->
+  <defs><clipPath id="r"><rect width="112" height="20" rx="3"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="66" height="20" fill="#41465a"/>
+    <rect x="66" width="46" height="20" fill="#6f42c1"/>
+  </g>
+  <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="33" y="14.5">language</text>
+    <text x="89" y="14.5">C++20</text>
+  </g>
+</svg>
