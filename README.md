@@ -1,20 +1,16 @@
 <div align="center">
   <img src="docs/assets/icon.svg" width="108" alt="OpenSoundCtl icon"/>
-</div>
 
 # OpenSoundCtl
 
-<p align="center">
   <img src="docs/assets/badges/license-gpl3.svg" alt="license: GPL-3.0-or-later"/>
   <img src="docs/assets/badges/language-cpp20.svg" alt="language: C++20"/>
   <img src="docs/assets/badges/platform-android-linux.svg" alt="platform: Android · Linux CLI"/>
   <img src="docs/assets/badges/api-26plus.svg" alt="Android API: 26+"/>
   <img src="docs/assets/badges/status-v1.1.svg" alt="status: v1.1"/>
-</p>
 
-<p align="center">
   <a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a>
-</p>
+</div>
 
 OpenSoundCtl is an open-source, cross-platform (C++20 core with zero platform API dependencies) settings and control utility for Bluetooth audio peripherals.
 The first target device is the Xiaomi TV 2 / TV 3 soundbar (小米电视音响, 2014–2015; see [docs/compatibility.md](docs/compatibility.md)); its protocol is implemented neutrally from community-published material. Unaffiliated with the vendor; trademarks belong to their owners and are used only nominatively for compatibility description.
