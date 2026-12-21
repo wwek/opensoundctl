@@ -1,8 +1,10 @@
 # OpenSoundCtl 中文说明
 
-首个支持设备：小米电视 2 / 小米电视 3 配套回音壁（小米电视音响，2014–2015）——兼容性矩阵见 docs/compatibility.md。
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> | <a href="README.md">English</a>
+</p>
 
-🌐 English: see [README.md](README.md). 本页为面向贡献者的中文深入说明。
+首个支持设备：小米电视 2 / 小米电视 3 配套回音壁（小米电视音响，2014–2015）——兼容性矩阵见 docs/compatibility.md。
 
 ## 为什么做
 
