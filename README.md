@@ -109,9 +109,12 @@ Environment variables:
 ## Android app
 
 - Kotlin + Jetpack Compose, minSdk 26 (Android 8.0); talks to the same C++20 core as the CLI via JNI.
+- UI v2 is a dark-first, commercial-grade audio control experience: device hero volume ring, full-width thick volume slider, seven-preset EQ pills with response preview, iOS-style sound enhancement cards, a dedicated device-details page for input source and readable diagnostics, radar scanning state, and Snackbar error feedback. Design DNA, tokens and page structure are documented in [docs/ui-design.md](docs/ui-design.md).
 - Permissions: `BLUETOOTH_CONNECT` (runtime), `BLUETOOTH_SCAN` (`neverForLocation`); API ≤ 30 compat `BLUETOOTH`/`ACCESS_FINE_LOCATION`.
 - **No `INTERNET` permission declared**: the app never goes online or uploads anything.
 - Full emulator run log (KVM acceleration, cold-start time, screenshots, crash check): [docs/emulator-run.md](docs/emulator-run.md).
+
+![OpenSoundCtl Android UI](docs/screenshots/ui-v2/home-connected.png)
 
 ## Best practices (usage & safety)
 

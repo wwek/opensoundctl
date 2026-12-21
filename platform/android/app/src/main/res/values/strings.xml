@@ -1,4 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">OpenSoundCtl</string>
+    <string name="app_tagline">Soundbar control</string>
+
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_refresh_diagnostics">Refresh diagnostics</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_connect_device">Connect device</string>
+
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Disconnected</string>
+
+    <string name="home_disconnected_title">Connect your soundbar</string>
+    <string name="home_disconnected_subtitle">Control volume, equalizer and sound modes right from your phone.</string>
+    <string name="section_paired_devices">Paired devices</string>
+    <string name="paired_empty">No paired devices yet</string>
+    <string name="paired_empty_hint">Find a nearby soundbar to get started.</string>
+    <string name="device_kind_bluetooth_audio">Bluetooth audio</string>
+    <string name="device_unknown_name">Unknown device</string>
+
+    <string name="volume_title">Volume</string>
+    <string name="volume_ring_desc">Volume</string>
+    <string name="percent_sign">%</string>
+    <string name="percent_format">%1$d%%</string>
+
+    <string name="eq_title">Equalizer</string>
+    <string name="eq_subtitle">Choose a listening profile</string>
+    <string name="eq_preview_title">Response preview</string>
+    <string name="eq_flat">Flat</string>
+    <string name="eq_pop">Pop</string>
+    <string name="eq_rock">Rock</string>
+    <string name="eq_jazz">Jazz</string>
+    <string name="eq_classical">Classical</string>
+    <string name="eq_bass">Bass</string>
+    <string name="eq_custom">Custom</string>
+
+    <string name="section_enhancements">Sound enhancements</string>
+    <string name="subwoofer_title">Subwoofer</string>
+    <string name="subwoofer_connected">Connected</string>
+    <string name="subwoofer_disconnected">Not connected</string>
+    <string name="safety_title">Safety mode</string>
+    <string name="safety_desc">Limits sudden volume spikes</string>
+
+    <string name="scan_title">Add device</string>
+    <string name="scan_subtitle">Pick a paired device or scan for a new soundbar.</string>
+    <string name="scan_button">Scan for new devices</string>
+    <string name="scan_stop">Stop scanning</string>
+    <string name="scanning_title">Searching for devices…</string>
+    <string name="scanning_hint">Keep your soundbar nearby and powered on.</string>
+    <string name="scan_found_devices">Nearby devices</string>
+    <string name="scan_none_found">No devices found yet</string>
+
+    <string name="detail_title">Device details</string>
+    <string name="detail_disconnected_hint">Connect a device to see its inputs and diagnostics.</string>
+    <string name="label_connection">Connection</string>
+    <string name="label_profile">Profile</string>
+    <string name="connection_bluetooth">Bluetooth audio</string>
+    <string name="section_input_source">Input source</string>
+    <string name="source_unknown">Not available</string>
+    <string name="source_bluetooth">Bluetooth</string>
+    <string name="source_aux">AUX</string>
+    <string name="source_optical">Optical</string>
+    <string name="source_coaxial">Coaxial</string>
+    <string name="source_tv">TV</string>
+    <string name="section_diagnostics">Diagnostics</string>
+    <string name="diagnostics_firmware">Firmware version</string>
+    <string name="diagnostics_module">Module ID</string>
+    <string name="diagnostics_api">API version</string>
+    <string name="diagnostics_rssi">Signal strength</string>
+    <string name="diagnostics_battery">Battery</string>
+    <string name="diagnostics_empty">No diagnostic data reported</string>
+    <string name="value_dbm">%1$d dBm</string>
+    <string name="value_percent">%1$d%%</string>
+
+    <string name="permission_banner_text">Allow Bluetooth access to connect your soundbar.</string>
+    <string name="profile_fallback_name">SoundBar</string>
+
+    <string name="demo_device_name">Living Room SoundBar</string>
+    <string name="demo_profile_name">SoundBar 2014</string>
+    <string name="demo_nearby_device_1">Living Room SoundBar</string>
+    <string name="demo_nearby_device_2">Bedroom Speaker</string>
+    <string name="debug_demo_title">Demo mode</string>
+    <string name="debug_demo_desc">Preview the connected experience without a device</string>
+
+    <string name="error_bluetooth_permission">Bluetooth permission is required</string>
+    <string name="error_no_adapter">No Bluetooth adapter found</string>
+    <string name="error_bluetooth_denied">Bluetooth permission denied</string>
+    <string name="error_discovery_failed">Unable to scan for devices</string>
+    <string name="error_profile_load">Unable to load the device profile</string>
+    <string name="error_session_init">Unable to start a connection</string>
+    <string name="error_connect_failed">Could not connect to the device</string>
+    <string name="error_status_failed">Could not read device status</string>
+    <string name="error_diagnostics_failed">Could not read diagnostics</string>
+    <string name="error_command_failed">Command failed</string>
+    <string name="error_not_connected">Device is not connected</string>
 </resources>

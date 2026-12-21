@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenSoundCtl</string>
+    <string name="app_tagline">音响控制</string>
+
+    <string name="action_settings">设置</string>
+    <string name="action_back">返回</string>
+    <string name="action_refresh_diagnostics">刷新诊断</string>
+    <string name="action_disconnect">断开连接</string>
+    <string name="action_allow">允许</string>
+    <string name="action_connect_device">连接设备</string>
+
+    <string name="status_connecting">连接中…</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_disconnected">未连接</string>
+
+    <string name="home_disconnected_title">连接你的音响</string>
+    <string name="home_disconnected_subtitle">在手机上掌控音量、均衡器与声音模式。</string>
+    <string name="section_paired_devices">已配对设备</string>
+    <string name="paired_empty">还没有已配对设备</string>
+    <string name="paired_empty_hint">查找附近的音响开始使用。</string>
+    <string name="device_kind_bluetooth_audio">蓝牙音频</string>
+    <string name="device_unknown_name">未知设备</string>
+
+    <string name="volume_title">音量</string>
+    <string name="volume_ring_desc">音量</string>
+    <string name="percent_sign">%</string>
+    <string name="percent_format">%1$d%%</string>
+
+    <string name="eq_title">均衡器</string>
+    <string name="eq_subtitle">选择聆听风格</string>
+    <string name="eq_preview_title">响应预览</string>
+    <string name="eq_flat">平坦</string>
+    <string name="eq_pop">流行</string>
+    <string name="eq_rock">摇滚</string>
+    <string name="eq_jazz">爵士</string>
+    <string name="eq_classical">古典</string>
+    <string name="eq_bass">低音</string>
+    <string name="eq_custom">自定义</string>
+
+    <string name="section_enhancements">声音增强</string>
+    <string name="subwoofer_title">低音炮</string>
+    <string name="subwoofer_connected">已连接</string>
+    <string name="subwoofer_disconnected">未连接</string>
+    <string name="safety_title">安全模式</string>
+    <string name="safety_desc">限制音量突然升高</string>
+
+    <string name="scan_title">添加设备</string>
+    <string name="scan_subtitle">选择已配对设备，或扫描新的音响。</string>
+    <string name="scan_button">扫描新设备</string>
+    <string name="scan_stop">停止扫描</string>
+    <string name="scanning_title">正在搜索设备…</string>
+    <string name="scanning_hint">请保持音响在附近并已开机。</string>
+    <string name="scan_found_devices">附近的设备</string>
+    <string name="scan_none_found">尚未发现设备</string>
+
+    <string name="detail_title">设备详情</string>
+    <string name="detail_disconnected_hint">连接设备后即可查看输入源和诊断信息。</string>
+    <string name="label_connection">连接方式</string>
+    <string name="label_profile">配置文件</string>
+    <string name="connection_bluetooth">蓝牙音频</string>
+    <string name="section_input_source">输入源</string>
+    <string name="source_unknown">暂无数据</string>
+    <string name="source_bluetooth">蓝牙</string>
+    <string name="source_aux">AUX</string>
+    <string name="source_optical">光纤</string>
+    <string name="source_coaxial">同轴</string>
+    <string name="source_tv">电视</string>
+    <string name="section_diagnostics">诊断信息</string>
+    <string name="diagnostics_firmware">固件版本</string>
+    <string name="diagnostics_module">模块 ID</string>
+    <string name="diagnostics_api">API 版本</string>
+    <string name="diagnostics_rssi">信号强度</string>
+    <string name="diagnostics_battery">电量</string>
+    <string name="diagnostics_empty">设备未返回诊断数据</string>
+    <string name="value_dbm">%1$d dBm</string>
+    <string name="value_percent">%1$d%%</string>
+
+    <string name="permission_banner_text">允许蓝牙访问以连接音响。</string>
+    <string name="profile_fallback_name">SoundBar</string>
+
+    <string name="demo_device_name">客厅音响</string>
+    <string name="demo_profile_name">SoundBar 2014</string>
+    <string name="demo_nearby_device_1">客厅音响</string>
+    <string name="demo_nearby_device_2">卧室音箱</string>
+    <string name="debug_demo_title">演示模式</string>
+    <string name="debug_demo_desc">无需设备，预览已连接界面</string>
+
+    <string name="error_bluetooth_permission">需要蓝牙权限</string>
+    <string name="error_no_adapter">未找到蓝牙适配器</string>
+    <string name="error_bluetooth_denied">蓝牙权限被拒绝</string>
+    <string name="error_discovery_failed">无法扫描设备</string>
+    <string name="error_profile_load">无法加载设备配置</string>
+    <string name="error_session_init">无法开始连接</string>
+    <string name="error_connect_failed">无法连接到设备</string>
+    <string name="error_status_failed">无法读取设备状态</string>
+    <string name="error_diagnostics_failed">无法读取诊断信息</string>
+    <string name="error_command_failed">操作失败</string>
+    <string name="error_not_connected">设备未连接</string>
+</resources>
